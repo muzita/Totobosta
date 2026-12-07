@@ -48,7 +48,6 @@ const SRC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-PT\">\n\u003chead>\n\u00
     }
     function detail() {
       const s = S.sheets.find(x => x.id === sel);
-      if ($('lv')) $('lv').href = 'ao-vivo.html' + (sel ? '?b=' + sel : '');
       if (!s) { $('dt').innerHTML = ''; $('st').textContent = ''; return }
       $('st').textContent = s.total ? `${s.total} jogos apurados` : (s.has ? 'A aguardar resultados' : 'Ainda sem palpites');
       $('dt').innerHTML = '<table class="d"><thead><tr><th>#</th><th>Jogo</th>' + S.P.map(n => `<th>${E(n)}</th>`).join('') + '<th>Res.</th></tr></thead><tbody>' +
