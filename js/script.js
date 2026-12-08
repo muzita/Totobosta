@@ -40,8 +40,9 @@ const SRC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-PT\">\n\u003chead>\n\u00
       const medal = ['🥇', '🥈', '🥉'];
       $('rk').innerHTML = '<table><thead><tr><th>Pos.</th><th>Jogador</th><th>Média</th><th>Acertos</th><th>Boletins ganhos</th><th>Melhor</th><th>Média/boletim</th></tr></thead><tbody>' +
         rows.map(r => `<tr><td>${r.rk <= 3 ? medal[r.rk - 1] : r.rk}</td><td><b>${E(r.n)}</b></td><td class="bar"><i style="width:${(r.pct * 100).toFixed(1)}%"></i><span>${pc(r.pct)}</span></td><td>${r.h}/${tot}</td><td>${r.wins}</td><td>${r.best}</td><td>${r.avg.toFixed(1).replace('.', ',')}</td></tr>`).join('') + '</tbody></table>';
-      $('gr').innerHTML = '<table class="g"><thead><tr><th>Jogador</th>' + sheets.map(s => `<th data-id="${s.id}">${fd(s.id).slice(0, 5)}</th>`).join('') + '<th>Total</th></tr></thead><tbody>' +
-        P.map((n, i) => { const r = rows.find(x => x.i === i); return `<tr><td>${E(n)}</td>` + sheets.map(s => s.total ? `<td class="${s.win[i] ? 'w' : ''}" style="background:color-mix(in srgb,var(--ok) ${Math.round(s.hits[i] / s.total * 55)}%,transparent)">${s.hits[i]}${s.win[i] ? ' ★' : ''}</td>` : '<td class="mut">—</td>').join('') + `<td><b>${r.h}</b></td></tr>` }).join('') + '</tbody></table>';
+      const gs = sheets.slice().reverse();   // grelha: do boletim mais recente para o mais antigo
+      $('gr').innerHTML = '<table class="g"><thead><tr><th>Jogador</th>' + gs.map(s => `<th data-id="${s.id}">${fd(s.id).slice(0, 5)}</th>`).join('') + '<th>Total</th></tr></thead><tbody>' +
+        P.map((n, i) => { const r = rows.find(x => x.i === i); return `<tr><td>${E(n)}</td>` + gs.map(s => s.total ? `<td class="${s.win[i] ? 'w' : ''}" style="background:color-mix(in srgb,var(--ok) ${Math.round(s.hits[i] / s.total * 55)}%,transparent)">${s.hits[i]}${s.win[i] ? ' ★' : ''}</td>` : '<td class="mut">—</td>').join('') + `<td><b>${r.h}</b></td></tr>` }).join('') + '</tbody></table>';
       $('sel').innerHTML = sheets.slice().reverse().map(s => `<option value="${s.id}">${fd(s.id)}</option>`).join('');
       $('sel').value = sel;
       detail();
