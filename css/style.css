@@ -268,3 +268,22 @@
     .d th:nth-child(1) { width: 44px }    /* # */
     .d th:nth-child(2) { width: 230px }   /* Jogo */
     .d td.m { max-width: none }
+
+    /* Tabelas com colunas fixas: as bordas passam a acompanhar as células ao deslizar */
+#rk table, .g { border-collapse: separate; border-spacing: 0 }
+
+/* Classificação geral: 2.ª coluna (Jogador) fixa à esquerda */
+#rk th:nth-child(2), #rk td:nth-child(2) {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--card); box-shadow: 0px 0 0 var(--bd);
+}
+
+/* Acertos por boletim: 1.ª coluna (Jogador) fixa à esquerda, última (Total) fixa à direita */
+.g th:first-child, .g td:first-child {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--card); box-shadow: 1px 0 0 var(--bd);
+}
+.g th:last-child, .g td:last-child {
+  position: sticky; right: 0; z-index: 1;
+  background: var(--card); box-shadow: -1px 0 0 var(--bd);
+}
