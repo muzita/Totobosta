@@ -6,13 +6,15 @@ const SRC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-PT\">\n\u003chead>\n\u00
     const pc = x => (x * 100).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
     const fd = id => id.slice(0, 2) + '/' + id.slice(2, 4) + '/' + id.slice(4);
     const key = id => id.slice(4) + id.slice(2, 4) + id.slice(0, 2);
+    const conta = g => g[0] !== 'S14';   // o Super 14 aparece no detalhe mas não conta para as contas
+    const MOSTRAR_SUPER14 = true;       // true = mostra o Super 14 (esmaecido) no detalhe; nunca conta para as contas
     let S, sel = '';
 
     function load(d) {
       const P = d.players;
-      const sheets = d.sheets.map(s => ({ id: s.id, g: s.g.map(x => [x[0], x[1], [...x[2]], x[3]]) })).sort((a, b) => key(a.id) < key(b.id) ? -1 : 1);
+      const sheets = d.sheets.map(s => ({ id: s.id, g: s.g.filter(x => MOSTRAR_SUPER14 || x[0] !== 'S14').map(x => [x[0], x[1], [...x[2]], x[3]]) })).sort((a, b) => key(a.id) < key(b.id) ? -1 : 1);
       sheets.forEach(s => {
-        const done = s.g.filter(g => g[3]);
+        const done = s.g.filter(g => g[3] && conta(g));
         s.total = done.length;
         s.hits = P.map((_, i) => done.filter(g => g[2][i] === g[3]).length);
         s.has = s.g.some(g => g[2].some(p => p !== '-'));
@@ -52,7 +54,7 @@ const SRC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-PT\">\n\u003chead>\n\u00
       if (!s) { $('dt').innerHTML = ''; $('st').textContent = ''; return }
       $('st').textContent = s.total ? `${s.total} jogos apurados` : (s.has ? 'A aguardar resultados' : 'Ainda sem palpites');
       $('dt').innerHTML = '<table class="d"><thead><tr><th>#</th><th>Jogo</th>' + S.P.map(n => `<th>${E(n)}</th>`).join('') + '<th>Res.</th></tr></thead><tbody>' +
-        s.g.map(g => `<tr><td>${E(g[0])}</td><td class="m" title="${E(g[1])}">${E(g[1])}</td>` + g[2].map(p => `<td class="${g[3] ? (p === g[3] ? 'h' : 'x') : ''}">${E(p)}</td>`).join('') + `<td class="r">${E(g[3] || '')}</td></tr>`).join('') +
+        s.g.map(g => `<tr${conta(g) ? '' : ' style="opacity:.55"'}><td>${E(g[0])}</td><td class="m" title="${E(g[1])}">${E(g[1])}</td>` + g[2].map(p => `<td class="${g[3] && conta(g) ? (p === g[3] ? 'h' : 'x') : ''}">${E(p)}</td>`).join('') + `<td class="r">${E(g[3] || '')}</td></tr>`).join('') +
         '</tbody>' + (s.total ? '<tfoot><tr><td></td><td style="text-align:left">Acertos</td>' + s.hits.map((h, i) => `<td class="${s.win[i] ? 'w' : ''}">${h}/${s.total}${s.win[i] ? ' ★' : ''}</td>`).join('') + '<td></td></tr></tfoot>' : '') + '</table>';
     }
 
