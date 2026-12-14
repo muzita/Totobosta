@@ -7,7 +7,7 @@ const SRC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-PT\">\n\u003chead>\n\u00
     const fd = id => id.slice(0, 2) + '/' + id.slice(2, 4) + '/' + id.slice(4);
     const key = id => id.slice(4) + id.slice(2, 4) + id.slice(0, 2);
     const conta = g => g[0] !== 'S14';   // o Super 14 aparece no detalhe mas não conta para as contas
-    const MOSTRAR_SUPER14 = true;       // true = mostra o Super 14 (esmaecido) no detalhe; nunca conta para as contas
+    const MOSTRAR_SUPER14 = true;        // true = mostra o Super 14 (esmaecido) no detalhe; nunca conta para as contas
     let S, sel = '';
 
     function load(d) {

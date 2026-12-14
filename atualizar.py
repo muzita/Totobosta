@@ -49,10 +49,12 @@ def ler_excel(caminho):
             continue
         jogos = []
         for r in range(6, 20):
-            if r == 19:  # Super 14: célula fundida E19:L19 = palpite comum
-                palpites = norm(ws.cell(r, 5).value) or "-"
-                palpites = palpites * 8
+            if r == 19:  # Super 14: um palpite por jogador (E19:L19)
                 nr = "S14"
+                valores = [norm(ws.cell(r, c).value) for c in range(5, 13)]
+                if valores[0] and not any(valores[1:]):  # folhas antigas: célula fundida = palpite comum
+                    valores = [valores[0]] * 8
+                palpites = "".join(v or "-" for v in valores)
             else:
                 palpites = "".join(norm(ws.cell(r, c).value) or "-" for c in range(5, 13))
                 nr = norm(ws.cell(r, 1).value)
