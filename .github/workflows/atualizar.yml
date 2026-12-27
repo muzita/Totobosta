@@ -1,0 +1,28 @@
+name: Atualizar a partir da Drive
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # de 15 em 15 minutos
+  workflow_dispatch:               # botão para correr à mão
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - name: Descarregar a folha da Drive
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: curl -fsSL "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o TOTOBOSTA.xlsx
+      - name: Atualizar e publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python atualizar.py --push
