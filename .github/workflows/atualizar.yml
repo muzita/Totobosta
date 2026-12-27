@@ -2,7 +2,7 @@ name: Atualizar a partir da Drive
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # de 15 em 15 minutos
+    - cron: "*/5 * * * *"   # de 5 em 5 minutos
   workflow_dispatch:               # botão para correr à mão
 
 permissions:
