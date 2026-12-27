@@ -19,8 +19,8 @@ jobs:
       - run: pip install openpyxl
       - name: Descarregar a folha da Drive
         env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-        run: curl -fsSL "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o TOTOBOSTA.xlsx
+          SHEET_ID: 1NeAv0kteS4Exe-0vMkLKVUVzEX_yVbZrVWN40i7nBj0
+        run: curl -fL -w "HTTP %{http_code}\n" "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o TOTOBOSTA.xlsx
       - name: Atualizar e publicar
         run: |
           git config user.name "github-actions[bot]"
